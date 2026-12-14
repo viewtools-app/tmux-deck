@@ -1,0 +1,126 @@
+<style>
+.lw{background:#0f1011;border:1px solid #23252a;border-radius:10px;overflow:hidden;font:12.5px Inter,-apple-system,system-ui,sans-serif;color:#d0d6e0;display:flex;height:430px}
+.ls{width:180px;background:#0b0c0d;border-right:1px solid #1d1f23;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.ws{display:flex;align-items:center;gap:8px;padding:4px 6px 10px;color:#f7f8f8;font-weight:600}
+.logo{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#5e6ad2,#8a5cf6)}
+.srch{display:flex;justify-content:space-between;align-items:center;background:#16171a;border:1px solid #23252a;border-radius:6px;padding:4px 8px;color:#6b6f76;margin-bottom:8px}
+.kbd{font-size:10px;color:#8a8f98;border:1px solid #2b2d31;border-radius:4px;padding:0 4px;background:#16171a}
+.ni{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:5px;color:#9ba1a9}
+.ni.on{background:#1c1d21;color:#f7f8f8}
+.ni .n{margin-left:auto;font-size:11px;color:#6b6f76}
+.sec{font-size:11px;color:#6b6f76;padding:10px 8px 4px}
+.lm{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:40px;border-bottom:1px solid #1d1f23;display:flex;align-items:center;gap:8px;padding:0 14px}
+.title{color:#f7f8f8;font-weight:500}
+.fchip{font-size:11.5px;color:#9ba1a9;border:1px solid #23252a;border-radius:5px;padding:2px 8px}
+.pbtn{font-size:11.5px;color:#fff;background:#5e6ad2;border-radius:5px;padding:3px 10px;display:inline-flex;gap:6px;align-items:center}
+.gbtn{font-size:11.5px;color:#d0d6e0;background:#1c1d21;border:1px solid #2b2d31;border-radius:5px;padding:3px 9px;display:inline-flex;gap:6px;align-items:center}
+.gbtn.d{color:#eb5757}
+.grp{display:flex;align-items:center;gap:8px;background:#141517;padding:6px 14px;color:#d0d6e0;font-weight:500;border-bottom:1px solid #1a1b1e}
+.grp .c{color:#6b6f76;font-weight:400}
+.r{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid #16171a}
+.r.sel{background:#16171c;box-shadow:inset 2px 0 0 #5e6ad2}
+.ic{width:12px;height:12px;border-radius:50%;flex:none}
+.busy{border:2px solid #4cb782;border-right-color:transparent}
+.wait{background:#f2c94c}
+.idle{border:2px dashed #5d6168}
+.dead{background:#eb5757}
+.nm{color:#f7f8f8;min-width:80px}
+.hostc{font-size:11px;color:#9ba1a9;border:1px solid #23252a;border-radius:10px;padding:0 7px}
+.last{color:#8a8f98;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:11.5px ui-monospace,Menlo,monospace}
+.tm{color:#6b6f76;font-size:11px;width:34px;text-align:right}
+.hov{display:flex;gap:4px}
+.peek{width:300px;border-left:1px solid #1d1f23;background:#0d0e10;display:flex;flex-direction:column}
+.ph{padding:12px 14px;border-bottom:1px solid #1d1f23}
+.pt{color:#f7f8f8;font-size:15px;font-weight:600}
+.meta{color:#6b6f76;font-size:11.5px;margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid #1d1f23}
+.term{flex:1;margin:10px 14px 14px;background:#08090a;border:1px solid #1d1f23;border-radius:6px;padding:8px;font:11px ui-monospace,Menlo,monospace;line-height:1.5;color:#c9cdd3;overflow:hidden}
+.c1{color:#56d4dd}.c2{color:#eb5757}.c3{color:#f2c94c}.c4{color:#4cb782}.c5{color:#6b6f76}
+.pal{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:420px;background:#17181b;border:1px solid #2b2d31;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);font:12.5px Inter,-apple-system,sans-serif;color:#d0d6e0}
+.pal .in{padding:12px 14px;border-bottom:1px solid #23252a;color:#6b6f76}
+.pal .it{display:flex;align-items:center;gap:10px;padding:7px 14px}
+.pal .it.on{background:#1f2024}
+.pal .it .kbd{margin-left:auto}
+</style>
+
+<h2>Linear-style direction</h2>
+<p class="subtitle">Dark, calm, dense list. Status icons instead of coloured blocks. Every action is a visible labelled button with its shortcut, plus a Cmd+K command menu. Fake demo data.</p>
+
+<div class="options">
+<div class="option" data-choice="by-status" onclick="toggleSelect(this)">
+<div class="letter">A</div>
+<div class="content">
+<h3>List grouped by status, peek panel on the right</h3>
+<p>"Waiting for you" on top, then Busy, then Idle. The host is a small chip on each row. Hovering a row shows Attach and Open buttons on the row itself. The selected session opens in the right panel with all its buttons and a live preview.</p>
+<div class="lw">
+<div class="ls">
+<div class="ws"><span class="logo"></span>Tmux Deck</div>
+<div class="srch"><span>Search</span><span class="kbd">⌘K</span></div>
+<div class="ni on">All sessions<span class="n">6</span></div>
+<div class="ni"><span class="ic wait" style="width:9px;height:9px"></span>Waiting<span class="n">1</span></div>
+<div class="ni"><span class="ic busy" style="width:6px;height:6px"></span>Busy<span class="n">3</span></div>
+<div class="ni"><span class="ic idle" style="width:6px;height:6px"></span>Idle<span class="n">2</span></div>
+<div class="sec">Hosts</div>
+<div class="ni">This Mac<span class="n">2</span></div>
+<div class="ni">devbox<span class="n">3</span></div>
+<div class="ni">wslbox<span class="n">1</span></div>
+<div class="sec">More</div>
+<div class="ni">Saved sessions</div>
+<div class="ni">Tmux config</div>
+</div>
+<div class="lm">
+<div class="top"><span class="title">All sessions</span><span class="fchip">Group: Status</span><span class="fchip">+ Filter</span><span style="flex:1"></span><span class="pbtn">+ New session <span class="kbd" style="background:transparent;color:#dfe1ff;border-color:#7b84dd">⌘N</span></span></div>
+<div class="grp"><span class="ic wait"></span>Waiting for you <span class="c">1</span></div>
+<div class="r sel"><span class="ic wait"></span><span class="nm">api</span><span class="hostc">devbox</span><span class="last"><span class="c3">? Run the tests now? (y/n)</span></span><span class="tm">now</span></div>
+<div class="grp"><span class="ic busy"></span>Busy <span class="c">3</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">web</span><span class="hostc">devbox</span><span class="last">GET /orders <span class="c4">200</span> 12ms</span><span class="hov"><span class="gbtn">Attach</span><span class="gbtn">Zed</span></span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">fix-login</span><span class="hostc">This Mac</span><span class="last">Running tests… <span class="c2">2 failed</span></span><span class="tm">12s</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">worker</span><span class="hostc">devbox</span><span class="last">job 4812 done</span><span class="tm">40s</span></div>
+<div class="grp"><span class="ic idle"></span>Idle <span class="c">2</span></div>
+<div class="r"><span class="ic idle"></span><span class="nm">notes</span><span class="hostc">wslbox</span><span class="last c5">~/notes $</span><span class="tm">2h</span></div>
+<div class="r"><span class="ic idle"></span><span class="nm">scratch</span><span class="hostc">This Mac</span><span class="last c5">~ $</span><span class="tm">1d</span></div>
+</div>
+<div class="peek">
+<div class="ph"><div class="pt">api</div><div class="meta">devbox · 1 window · claude · ~/Projects/api</div></div>
+<div class="acts"><span class="pbtn">Attach <span class="kbd" style="background:transparent;color:#dfe1ff;border-color:#7b84dd">↵</span></span><span class="gbtn">Open in Zed <span class="kbd">⌘O</span></span><span class="gbtn">Rename <span class="kbd">R</span></span><span class="gbtn">Hide <span class="kbd">H</span></span><span class="gbtn d">Kill <span class="kbd">⌫</span></span></div>
+<div class="term"><span class="c4">➜</span> <span class="c1">api</span> <span class="c2">git:(main)</span> claude<br><span class="c5">Claude Code v2</span><br><br>● Edited <b>orders.go</b>, <b>orders_test.go</b><br>● Edited <b>router.go</b><br><br><span class="c3">? Run the tests now? (y/n)</span></div>
+</div>
+</div>
+</div></div>
+
+<div class="option" data-choice="by-host" onclick="toggleSelect(this)">
+<div class="letter">B</div>
+<div class="content">
+<h3>Same style, grouped by host, with the Cmd+K menu open</h3>
+<p>Groups are hosts (This Mac, devbox, wslbox) with an online dot and count; the status icon stays on each row. Cmd+K opens a command menu: type a session name or an action. You can switch grouping (status / host) from the top bar either way.</p>
+<div class="lw" style="position:relative">
+<div class="ls">
+<div class="ws"><span class="logo"></span>Tmux Deck</div>
+<div class="srch"><span>Search</span><span class="kbd">⌘K</span></div>
+<div class="ni on">All sessions<span class="n">6</span></div>
+<div class="ni">Waiting<span class="n">1</span></div>
+<div class="ni">Busy<span class="n">3</span></div>
+<div class="ni">Idle<span class="n">2</span></div>
+</div>
+<div class="lm" style="opacity:.45">
+<div class="top"><span class="title">All sessions</span><span class="fchip">Group: Host</span><span style="flex:1"></span><span class="pbtn">+ New session</span></div>
+<div class="grp"><span class="ic" style="background:#4cb782;width:8px;height:8px"></span>devbox <span class="c">3</span></div>
+<div class="r"><span class="ic wait"></span><span class="nm">api</span><span class="last c3">? Run the tests now?</span><span class="tm">now</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">web</span><span class="last">GET /orders 200</span><span class="tm">5s</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">worker</span><span class="last">job 4812 done</span><span class="tm">40s</span></div>
+<div class="grp"><span class="ic" style="background:#4cb782;width:8px;height:8px"></span>This Mac <span class="c">2</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">fix-login</span><span class="last">2 failed</span><span class="tm">12s</span></div>
+<div class="r"><span class="ic idle"></span><span class="nm">scratch</span><span class="last">~ $</span><span class="tm">1d</span></div>
+</div>
+<div class="pal">
+<div class="in">api</div>
+<div class="it on"><span class="ic wait"></span>Attach to api <span class="c5">devbox</span><span class="kbd">↵</span></div>
+<div class="it">Open api in Zed<span class="kbd">⌘O</span></div>
+<div class="it">Rename api…<span class="kbd">R</span></div>
+<div class="it">Hide api<span class="kbd">H</span></div>
+<div class="it" style="color:#eb5757">Kill api…<span class="kbd">⌫</span></div>
+</div>
+</div>
+</div></div>
+</div>

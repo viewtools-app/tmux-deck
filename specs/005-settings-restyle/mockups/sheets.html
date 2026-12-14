@@ -1,0 +1,49 @@
+<style>
+.sh{border:1px solid #c9c9cc;border-radius:10px;background:#fff;color:#1d1d1f;font:13px -apple-system,system-ui,sans-serif;padding:16px;margin-bottom:10px}
+.t{font-size:15px;font-weight:700}.sub{color:#86868b;font-size:12px;margin-bottom:10px}
+.f{display:flex;align-items:center;gap:10px;margin:6px 0}.f label{width:90px;text-align:right;color:#3a3a3c}
+.in{flex:1;border:1px solid #d4d4d8;border-radius:5px;padding:3px 7px}
+.btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.b{border:1px solid #d4d4d8;border-radius:6px;padding:3px 12px;font-size:12px}.b.p{background:#0a66d8;color:#fff;border-color:#0a66d8}
+.k{color:#86868b;font-size:10px}
+.err{color:#d70015;font-size:12px;margin-left:100px}
+.box{background:#f5f5f7;border-radius:8px;padding:8px 10px}
+.row{display:flex;gap:8px;height:24px;align-items:center}.cap{color:#86868b;font-size:11px}
+.tb{display:flex;justify-content:space-between;border-bottom:1px solid #e2e2e5;padding-bottom:8px;margin-bottom:10px}
+</style>
+<h2>Sheets: one shared pattern for Rename, New Session and Copy To</h2>
+<p class="subtitle">Today Rename/New Session put buttons in a toolbar with no Return/Esc, Copy To uses a different layout, and the widths are 380 / 460 / 620.</p>
+
+<div class="options">
+<div class="option" data-choice="a" onclick="toggleSelect(this)"><div class="letter">A</div><div class="content" style="width:100%">
+<h3>Title + subtitle on top, buttons bottom right</h3>
+<p>Same as the main window header style. Return = main button, Esc = Cancel on every sheet. Two widths: small (Rename) and wide (New Session, Copy To).</p>
+<div class="sh" style="width:340px">
+ <div class="t">Rename Session</div><div class="sub">devbox · acme-api</div>
+ <div class="f"><label>New name</label><div class="in">acme-api-v2</div></div>
+ <div class="err">A session with this name already exists.</div>
+ <div class="btns"><span class="b">Cancel <span class="k">esc</span></span><span class="b p">Rename <span class="k" style="color:#cfe0ff">↩</span></span></div>
+</div>
+<div class="sh" style="width:480px">
+ <div class="t">New Session</div><div class="sub">Starts a tmux session and opens it in your terminal</div>
+ <div class="f"><label>Host</label><div class="in">devbox ▾</div></div>
+ <div class="f"><label>Workspace</label><div class="in">acme-web ▾</div></div>
+ <div class="f"><label>Name</label><div class="in">acme-web</div></div>
+ <div class="btns"><span class="b">Cancel</span><span class="b p">Create and Open</span></div>
+</div>
+<div class="sh" style="width:480px">
+ <div class="t">Copy Tmux Config</div><div class="sub">From devbox to other online hosts</div>
+ <div class="box"><div class="row">☑ wslbox <span class="cap">differs, 4 lines</span></div><div class="row">☐ nas <span class="cap">offline</span></div></div>
+ <div class="btns"><span class="b">Cancel</span><span class="b p">Review Changes</span></div>
+</div>
+</div></div>
+
+<div class="option" data-choice="b" onclick="toggleSelect(this)"><div class="letter">B</div><div class="content" style="width:100%">
+<h3>Keep today's macOS form style, just make all three the same</h3>
+<p>Buttons in the sheet's top bar (as Rename does now), grouped form, add Return/Esc, same widths. Less like the main window, more like System Settings.</p>
+<div class="sh" style="width:340px">
+ <div class="tb"><span class="b">Cancel</span><span class="t">Rename</span><span class="b p">Rename</span></div>
+ <div class="box"><div class="f"><label>New name</label><div class="in">acme-api-v2</div></div></div>
+</div>
+</div></div>
+</div>

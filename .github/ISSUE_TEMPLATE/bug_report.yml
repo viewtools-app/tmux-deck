@@ -1,0 +1,42 @@
+name: Bug report
+description: Something is wrong or crashes
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Redact host names, IPs, paths and session names. Do not paste real pane contents.
+  - type: input
+    id: version
+    attributes:
+      label: Tmux Deck version
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install method
+      options: [Homebrew, From source]
+    validations:
+      required: true
+  - type: input
+    id: tmux
+    attributes:
+      label: tmux version (local and remote, if relevant)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Expected and actual behaviour (redacted)
+    validations:
+      required: true

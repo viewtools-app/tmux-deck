@@ -1,0 +1,93 @@
+<style>
+.lw{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;font:12.5px -apple-system,system-ui,sans-serif;color:var(--tx);display:flex;height:330px}
+.ls{width:150px;background:var(--side);border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.ws{padding:2px 6px 10px;color:var(--tx1);font-weight:600}
+.ni{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:6px;color:var(--tx2)}
+.ni.on{background:var(--selbg);color:var(--seltx)}
+.ni .n{margin-left:auto;font-size:11px;opacity:.7}
+.sec{font-size:11px;color:var(--tx3);padding:10px 8px 4px}
+.lm{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px}
+.title{color:var(--tx1);font-weight:600}
+.kbd{font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;opacity:.8}
+.pbtn{font-size:11.5px;color:var(--ontx);background:var(--acc);border-radius:6px;padding:3px 10px;display:inline-flex;gap:6px;align-items:center}
+.pbtn .kbd{border-color:rgba(255,255,255,.35)}
+.gbtn{font-size:11.5px;color:var(--tx);background:var(--btn);border:1px solid var(--line);border-radius:6px;padding:3px 9px;display:inline-flex;gap:6px;align-items:center}
+.gbtn.d{color:var(--red)}
+.grp{display:flex;align-items:center;gap:8px;padding:6px 12px;color:var(--tx2);font-weight:600;font-size:11.5px;background:var(--grp)}
+.r{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line2)}
+.r.sel{background:var(--rowsel)}
+.ic{width:10px;height:10px;border-radius:50%;flex:none}
+.busy{border:2px solid var(--green);border-right-color:transparent;width:7px;height:7px}
+.wait{background:var(--yellow)}
+.idle{border:2px dashed var(--tx3);width:7px;height:7px}
+.nm{color:var(--tx1);min-width:64px;font-weight:500}
+.hostc{font-size:10.5px;color:var(--tx2);background:var(--chip);border-radius:10px;padding:1px 7px}
+.last{color:var(--tx2);flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:11px ui-monospace,Menlo,monospace}
+.tm{color:var(--tx3);font-size:11px}
+.peek{width:260px;border-left:1px solid var(--line);background:var(--peek);display:flex;flex-direction:column}
+.ph{padding:10px 12px}
+.pt{color:var(--tx1);font-size:15px;font-weight:600}
+.meta{color:var(--tx3);font-size:11px;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 10px;border-bottom:1px solid var(--line)}
+.term{flex:1;margin:10px 12px 12px;background:var(--term);border-radius:8px;padding:8px;font:10.5px ui-monospace,Menlo,monospace;line-height:1.5;color:var(--termtx);overflow:hidden}
+.c1{color:var(--cyan)}.c2{color:var(--red)}.c3{color:var(--yellow)}.c4{color:var(--green)}.c5{color:var(--tx3)}
+.t-native{--bg:#1e1e20;--side:rgba(40,40,44,.92);--peek:#232326;--line:#38383c;--line2:#2c2c2f;--grp:transparent;--tx:#e5e5e7;--tx1:#fff;--tx2:#a1a1a6;--tx3:#6e6e73;--selbg:#0a84ff;--seltx:#fff;--rowsel:rgba(10,132,255,.22);--acc:#0a84ff;--ontx:#fff;--btn:#3a3a3c;--chip:#3a3a3c;--term:#151517;--termtx:#d1d1d6;--green:#30d158;--yellow:#ffd60a;--red:#ff453a;--cyan:#64d2ff}
+.t-graphite{--bg:#1b1a19;--side:#161514;--peek:#1f1e1c;--line:#2e2c29;--line2:#262421;--grp:#201f1d;--tx:#e8e4dc;--tx1:#faf7f0;--tx2:#a8a196;--tx3:#6f695f;--selbg:#2f2b25;--seltx:#faf7f0;--rowsel:#2a2722;--acc:#e8835a;--ontx:#1b1a19;--btn:#262421;--chip:#2a2824;--term:#121110;--termtx:#ddd6c9;--green:#8fbf7a;--yellow:#e5b85c;--red:#e0705a;--cyan:#7fb7b3}
+.t-light{--bg:#ffffff;--side:#f6f6f4;--peek:#fbfbfa;--line:#e7e6e3;--line2:#f0efec;--grp:#fafaf8;--tx:#37352f;--tx1:#191919;--tx2:#6b6a66;--tx3:#a3a29e;--selbg:#ebeae6;--seltx:#191919;--rowsel:#f1f5ff;--acc:#2f6fed;--ontx:#fff;--btn:#fff;--chip:#f0efec;--term:#1d1f21;--termtx:#d8dadc;--green:#2e9e5b;--yellow:#d9a400;--red:#d9483b;--cyan:#2a9bb5}
+.t-nord{--bg:#2e3440;--side:#2a2f3a;--peek:#323846;--line:#3b4252;--line2:#363c49;--grp:#2b303b;--tx:#d8dee9;--tx1:#eceff4;--tx2:#a3acbd;--tx3:#6c7689;--selbg:#3b4a63;--seltx:#eceff4;--rowsel:#38445a;--acc:#88c0d0;--ontx:#2e3440;--btn:#3b4252;--chip:#3b4252;--term:#242933;--termtx:#d8dee9;--green:#a3be8c;--yellow:#ebcb8b;--red:#bf616a;--cyan:#88c0d0}
+</style>
+
+<h2>Layout A, four colour styles</h2>
+<p class="subtitle">Same layout (status groups, host chips, peek panel with labelled buttons). Only the colours and feel change. Pick the one you like, or say what to mix.</p>
+
+<div class="options">
+<div class="option" data-choice="native" onclick="toggleSelect(this)"><div class="letter">1</div><div class="content">
+<h3>macOS native</h3><p>System greys and the Mac blue accent, like Finder or Xcode. Follows light/dark mode and your accent colour automatically.</p>
+<div class="lw t-native" id="m1"></div></div></div>
+
+<div class="option" data-choice="graphite" onclick="toggleSelect(this)"><div class="letter">2</div><div class="content">
+<h3>Warm graphite</h3><p>Warm dark greys with a soft orange accent and muted status colours. Calm, a bit editorial.</p>
+<div class="lw t-graphite" id="m2"></div></div></div>
+
+<div class="option" data-choice="light" onclick="toggleSelect(this)"><div class="letter">3</div><div class="content">
+<h3>Light paper</h3><p>White and off-white like Notion or Things, blue accent; the pane preview stays a dark terminal block.</p>
+<div class="lw t-light" id="m3"></div></div></div>
+
+<div class="option" data-choice="nord" onclick="toggleSelect(this)"><div class="letter">4</div><div class="content">
+<h3>Cool slate (Nord-like)</h3><p>Blue-grey slate with a frost-cyan accent and pastel status colours. Terminal-friendly.</p>
+<div class="lw t-nord" id="m4"></div></div></div>
+</div>
+
+<template id="body">
+<div class="ls">
+<div class="ws">Tmux Deck</div>
+<div class="ni on">All sessions<span class="n">6</span></div>
+<div class="ni"><span class="ic wait"></span>Waiting<span class="n">1</span></div>
+<div class="ni"><span class="ic busy"></span>Busy<span class="n">3</span></div>
+<div class="ni"><span class="ic idle"></span>Idle<span class="n">2</span></div>
+<div class="sec">Hosts</div>
+<div class="ni">This Mac<span class="n">2</span></div>
+<div class="ni">devbox<span class="n">3</span></div>
+<div class="ni">wslbox<span class="n">1</span></div>
+</div>
+<div class="lm">
+<div class="top"><span class="title">All sessions</span><span style="flex:1"></span><span class="pbtn">+ New session <span class="kbd">⌘N</span></span></div>
+<div class="grp"><span class="ic wait"></span>Waiting for you · 1</div>
+<div class="r sel"><span class="ic wait"></span><span class="nm">api</span><span class="hostc">devbox</span><span class="last"><span class="c3">? Run the tests now?</span></span><span class="tm">now</span></div>
+<div class="grp"><span class="ic busy"></span>Busy · 3</div>
+<div class="r"><span class="ic busy"></span><span class="nm">web</span><span class="hostc">devbox</span><span class="last">GET /orders <span class="c4">200</span></span><span class="gbtn">Attach</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">fix-login</span><span class="hostc">This Mac</span><span class="last"><span class="c2">2 failed</span>, 41 passed</span><span class="tm">12s</span></div>
+<div class="r"><span class="ic busy"></span><span class="nm">worker</span><span class="hostc">devbox</span><span class="last">job 4812 done</span><span class="tm">40s</span></div>
+<div class="grp"><span class="ic idle"></span>Idle · 2</div>
+<div class="r"><span class="ic idle"></span><span class="nm">notes</span><span class="hostc">wslbox</span><span class="last c5">~/notes $</span><span class="tm">2h</span></div>
+</div>
+<div class="peek">
+<div class="ph"><div class="pt">api</div><div class="meta">devbox · claude · ~/Projects/api</div></div>
+<div class="acts"><span class="pbtn">Attach <span class="kbd">↵</span></span><span class="gbtn">Open in Zed</span><span class="gbtn">Rename</span><span class="gbtn">Hide</span><span class="gbtn d">Kill</span></div>
+<div class="term"><span class="c4">➜</span> <span class="c1">api</span> <span class="c2">git:(main)</span> claude<br>● Edited orders.go<br>● Edited router.go<br><br><span class="c3">? Run the tests now? (y/n)</span></div>
+</div>
+</template>
+<script>
+document.querySelectorAll('.lw').forEach(function(el){el.innerHTML=document.getElementById('body').innerHTML;});
+</script>

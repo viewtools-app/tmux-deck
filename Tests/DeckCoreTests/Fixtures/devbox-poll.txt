@@ -1,0 +1,9 @@
+$9|~|1|~|1791865923|~|1791860616|~|1|~|acme-web_frontend-fixbug
+$11|~|1|~|1791865793|~|1791865061|~|1|~|acme-web_frontend-fixbug2
+$4|~|0|~|1791864662|~|1791432263|~|1|~|acme-web_frontend-test
+$0|~|0|~|1791845076|~|1791353551|~|1|~|personal-demo-project
+---TD---
+$9|~|%9|~|0|~|0|~|1|~|0|~|✳\ Claude\ Code|~|2.1.296|~|/Users/me/Working/acme/web_frontend
+$11|~|%11|~|0|~|0|~|1|~|0|~|✳\ Claude\ Code|~|2.1.296|~|/Users/me/Working/acme/web_frontend
+$4|~|%4|~|0|~|0|~|1|~|0|~|me@devbox:~/Working/acme/web_frontend|~|zsh|~|/Users/me/Working/acme/web_frontend
+$0|~|%0|~|0|~|0|~|1|~|0|~|✳\ Bài\ tập\ 1-6|~|2.1.292|~|/Users/me/Working/personal/demo-project

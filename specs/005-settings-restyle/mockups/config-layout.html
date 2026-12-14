@@ -1,0 +1,81 @@
+<style>
+.win{border:1px solid #c9c9cc;border-radius:10px;background:#fff;color:#1d1d1f;font:13px -apple-system,system-ui,sans-serif;overflow:hidden}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f3f3f5;border-bottom:1px solid #e2e2e5}
+.dots span{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.pill{border:1px solid #d4d4d8;border-radius:6px;padding:3px 8px;background:#fff;font-size:12px;white-space:nowrap}
+.pill.p{background:#0a66d8;color:#fff;border-color:#0a66d8}
+.sp{flex:1}
+.hdr{padding:12px 16px 6px}
+.hdr h1{font-size:20px;margin:0;font-weight:700}
+.sub{color:#86868b;font-size:12px}
+.grp{padding:6px 16px 2px;font-size:11px;font-weight:600;color:#86868b}
+.row{display:flex;align-items:center;gap:8px;height:28px;padding:0 16px;border-bottom:1px solid #f0f0f2}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.val{margin-left:auto;color:#3a3a3c}
+.chg{color:#0a66d8;font-size:11px}
+.cap{color:#86868b;font-size:11px}
+.ed{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:#fafafa;padding:10px 14px;color:#3a3a3c;line-height:1.6}
+.seg{display:inline-flex;border:1px solid #d4d4d8;border-radius:6px;overflow:hidden;font-size:12px}
+.seg span{padding:3px 10px}.seg .on{background:#e8e8ed;font-weight:600}
+.old{font-size:12px}
+</style>
+
+<h2>Tmux Config: which layout feels in sync with the main window?</h2>
+<p class="subtitle">No sidebar in either option. Both use the 004 language: big bold title, grey summary line, small group headers, 28 pt rows, toolbar buttons with icon and text. Host "devbox" is fake.</p>
+
+<div class="section">
+<div class="label">Today (for reference)</div>
+<div class="win old">
+ <div class="tb"><div class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div><span class="pill">This Mac ▾</span><span class="pill">⟳</span><span class="pill">⧉</span><span class="pill">Save &amp; Apply</span><span class="sp"></span><span class="pill">Search Options</span></div>
+ <div class="cap" style="padding:4px 10px">Server (47)</div>
+ <div class="row mono">command-alias <span class="val">[server-i...</span></div>
+ <div class="row mono">escape-time <span class="val">[ 10 ]</span></div>
+ <div class="cap" style="padding:4px 10px">~/.tmux.conf</div>
+ <div class="ed">set -g mouse on<br>set -g escape-time 10<br><br><br></div>
+</div>
+</div>
+
+<div class="options">
+ <div class="option" data-choice="a" onclick="toggleSelect(this)">
+  <div class="letter">A</div>
+  <div class="content" style="width:100%">
+   <h3>One column, switch between Options and File</h3>
+   <p>Like the session list: one list, grouped. The raw file is a second mode, not a split.</p>
+   <div class="win">
+    <div class="tb"><div class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div><span class="pill">devbox ▾</span><span class="seg"><span class="on">Options</span><span>File</span></span><span class="sp"></span><span class="pill">⟳ Reload</span><span class="pill">⧉ Copy To…</span><span class="pill p">✓ Save and Apply</span></div>
+    <div class="hdr"><h1>Tmux Config</h1><div class="sub">devbox · ~/.tmux.conf · 3 changed, not saved</div></div>
+    <div class="grp">Changed in file (3)</div>
+    <div class="row"><span class="mono">mouse</span><span class="val">On</span></div>
+    <div class="row"><span class="mono">escape-time</span><span class="val">10 ms</span><span class="chg">● edited</span></div>
+    <div class="grp">Server (44)</div>
+    <div class="row"><span class="mono">command-alias</span><span class="val">split-pane=split-window</span></div>
+    <div class="row"><span class="mono">exit-empty</span><span class="val cap">default: on</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="option" data-choice="b" onclick="toggleSelect(this)">
+  <div class="letter">B</div>
+  <div class="content" style="width:100%">
+   <h3>Options and File side by side</h3>
+   <p>Same header and toolbar. Options left, file right, both always visible (like list + detail).</p>
+   <div class="win">
+    <div class="tb"><div class="dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div><span class="pill">devbox ▾</span><span class="sp"></span><span class="pill">⟳ Reload</span><span class="pill">⧉ Copy To…</span><span class="pill p">✓ Save and Apply</span></div>
+    <div style="display:flex">
+     <div style="flex:1;border-right:1px solid #e2e2e5">
+      <div class="hdr"><h1>Tmux Config</h1><div class="sub">devbox · 3 changed, not saved</div></div>
+      <div class="grp">Changed in file (3)</div>
+      <div class="row"><span class="mono">mouse</span><span class="val">On</span></div>
+      <div class="row"><span class="mono">escape-time</span><span class="val">10 ms</span><span class="chg">●</span></div>
+      <div class="grp">Server (44)</div>
+      <div class="row"><span class="mono">exit-empty</span><span class="val cap">default</span></div>
+     </div>
+     <div style="flex:1">
+      <div class="hdr"><div style="font-weight:600">~/.tmux.conf</div><div class="sub">12 lines · edited</div></div>
+      <div class="ed">set -g mouse on<br>set -g escape-time 10<br>bind r source-file ~/.tmux.conf</div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>

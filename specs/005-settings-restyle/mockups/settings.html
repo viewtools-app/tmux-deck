@@ -1,0 +1,42 @@
+<style>
+.w{border:1px solid #c9c9cc;border-radius:10px;background:#fff;color:#1d1d1f;font:13px -apple-system,system-ui,sans-serif;overflow:hidden}
+.tabs{display:flex;justify-content:center;gap:14px;padding:8px;background:#f3f3f5;border-bottom:1px solid #e2e2e5;font-size:11px;color:#3a3a3c}
+.tabs .on{color:#0a66d8;font-weight:600}
+.g{background:#f5f5f7;border-radius:8px;margin:8px 14px;padding:2px 10px}
+.r{display:flex;align-items:center;gap:8px;height:28px;border-bottom:1px solid #ebebee}.r:last-child{border:none}
+.v{margin-left:auto;color:#3a3a3c}.cap{color:#86868b;font-size:11px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.h{padding:12px 14px 0}.h b{font-size:18px}.sub{color:#86868b;font-size:12px}
+.foot{color:#86868b;font-size:11px;margin:0 16px 10px}
+.tg{width:26px;height:15px;border-radius:8px;background:#34c759;display:inline-block}
+.tg.off{background:#d4d4d8}
+</style>
+<h2>Settings: how far should it change?</h2>
+<p class="subtitle">Both keep the five tabs (General, Hosts, Workspace, Terminal, Editor) and every setting. Shown: the Hosts tab.</p>
+<div class="options">
+<div class="option" data-choice="a" onclick="toggleSelect(this)"><div class="letter">A</div><div class="content" style="width:100%">
+<h3>Light touch</h3>
+<p>Keep the macOS grouped form. Window can grow, host rows get the same status dot and text as the sidebar, labels in one casing, no hard-coded colours.</p>
+<div class="w" style="width:420px">
+<div class="tabs"><span>General</span><span class="on">Hosts</span><span>Workspace</span><span>Terminal</span><span>Editor</span></div>
+<div class="g">
+<div class="r"><span class="dot" style="background:#34c759"></span>devbox<span class="v"><span class="tg"></span></span></div>
+<div class="r"><span class="dot" style="background:#ff9f0a"></span>wslbox <span class="cap">no tmux</span><span class="v"><span class="tg"></span></span></div>
+<div class="r"><span class="dot" style="background:#aeaeb2"></span>nas <span class="cap">offline</span><span class="v"><span class="tg off"></span></span></div>
+</div>
+<div class="foot">Hosts come from ~/.ssh/config. Turned-off hosts are not polled.</div>
+</div></div></div>
+
+<div class="option" data-choice="b" onclick="toggleSelect(this)"><div class="letter">B</div><div class="content" style="width:100%">
+<h3>Same as A, plus a page header per tab</h3>
+<p>Each tab opens with a bold title and a grey summary line, like the session list and the sheets.</p>
+<div class="w" style="width:420px">
+<div class="tabs"><span>General</span><span class="on">Hosts</span><span>Workspace</span><span>Terminal</span><span>Editor</span></div>
+<div class="h"><b>Hosts</b><div class="sub">3 in ~/.ssh/config · 2 polled · 1 online</div></div>
+<div class="g">
+<div class="r"><span class="dot" style="background:#34c759"></span>devbox<span class="v"><span class="tg"></span></span></div>
+<div class="r"><span class="dot" style="background:#ff9f0a"></span>wslbox <span class="cap">no tmux</span><span class="v"><span class="tg"></span></span></div>
+<div class="r"><span class="dot" style="background:#aeaeb2"></span>nas <span class="cap">offline</span><span class="v"><span class="tg off"></span></span></div>
+</div>
+</div></div></div>
+</div>
