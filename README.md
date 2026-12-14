@@ -124,7 +124,10 @@ No. Tmux Deck runs plain `tmux` commands over your own ssh. Connections are reus
 control socket (`~/.ssh/cm-td-*`) that never interferes with your other ssh sessions.
 
 **What does it send, and where?**
-Only those ssh commands to the hosts you enable. No telemetry, no network calls of its own. Settings and the hidden
+Only those ssh commands to the hosts you enable. No telemetry. The one network call of its own is the update check,
+which is **off by default**: turn it on in Settings, General and the app makes a single anonymous request to the
+GitHub Releases API at launch and then at most once a day, to tell you a newer version exists. It sends no identifiers
+and never downloads or installs anything; upgrade with `brew upgrade tmux-deck`. Settings and the hidden
 session list stay in the app's local preferences; saved session structure (names, window names, folders) is kept in
 `~/Library/Application Support/TmuxDeck/snapshots`.
 

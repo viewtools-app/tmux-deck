@@ -75,11 +75,103 @@ final class AppModel: ObservableObject {
         unlockFailed = false
     }
 
+    // MARK: Update check (opt-in, spec 006)
+
+    /// Settings toggle. Off by default; every request path below checks it first.
+    @Published var updateChecksEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(updateChecksEnabled, forKey: UpdateCheck.enabledKey)
+            if updateChecksEnabled {
+                if updateTask == nil { startUpdateSchedule() }
+            } else {
+                updateTask?.cancel()
+                updateTask = nil
+                manualCheck?.cancel()
+                manualCheck = nil
+                updateState = .idle
+                manualCheckFailed = false
+            }
+        }
+    }
+    @Published private(set) var updateState: UpdateState = .idle
+    /// A failed manual check only shows in the Settings status line; it never replaces a known update.
+    @Published private(set) var manualCheckFailed = false
+    @Published private(set) var updateDismissed: String? = UserDefaults.standard.string(forKey: UpdateCheck.dismissedKey)
+    private var updateTask: Task<Void, Never>?
+    private var manualCheck: Task<Void, Never>?
+
+    /// Debug builds run without an Info.plist version; "0.0.0" keeps the indicator logic exercisable.
+    static let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
+
+    var updateRelease: ReleaseInfo? { UpdateCheck.indicatorRelease(updateState, dismissed: updateDismissed) }
+
+    func dismissUpdate() {
+        guard case .available(let r) = updateState else { return }
+        updateDismissed = r.tagName
+        UserDefaults.standard.set(r.tagName, forKey: UpdateCheck.dismissedKey)
+    }
+
+    /// Waits a few seconds (the first refresh is already running, startup is not blocked), then checks whenever due.
+    private func startUpdateSchedule() {
+        updateTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            while !Task.isCancelled {
+                guard let self, self.updateChecksEnabled else { return }
+                let last = UserDefaults.standard.object(forKey: UpdateCheck.lastCheckKey) as? Date
+                if UpdateCheck.isCheckDue(lastCheck: last, now: Date()) { await self.checkForUpdate(manual: false) }
+                try? await Task.sleep(nanoseconds: 3600 * 1_000_000_000)
+            }
+        }
+    }
+
+    /// "Check now": ignored while the toggle is off.
+    func checkNow() {
+        guard updateChecksEnabled else { return }
+        manualCheck?.cancel()
+        manualCheckFailed = false
+        manualCheck = Task { await checkForUpdate(manual: true) }
+    }
+
+    /// The only place that touches the network for updates. Automatic failures leave the state alone.
+    private func checkForUpdate(manual: Bool) async {
+        guard updateChecksEnabled, let url = URL(string: UpdateCheck.apiURL) else { return }
+        var request = URLRequest(url: url, timeoutInterval: UpdateCheck.timeout)
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        request.setValue("TmuxDeck/\(Self.currentVersion)", forHTTPHeaderField: "User-Agent")
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = UpdateCheck.timeout
+        config.httpCookieStorage = nil
+        config.urlCache = nil
+        let session = URLSession(configuration: config)
+        defer { session.finishTasksAndInvalidate() }
+        var result: UpdateState = .failed
+        var status: Int?
+        do {
+            let (data, response) = try await session.data(for: request)
+            status = (response as? HTTPURLResponse)?.statusCode
+            result = UpdateCheck.evaluate(status: status ?? 0, body: data, current: Self.currentVersion)
+        } catch {
+            if Task.isCancelled { return }
+        }
+        // The toggle may have been switched off while the request was in flight.
+        guard updateChecksEnabled, !Task.isCancelled else { return }
+        // Any HTTP answer counts as done; only a missing response is retried by the hourly tick.
+        if UpdateCheck.shouldRecordCheck(statusCode: status) { UserDefaults.standard.set(Date(), forKey: UpdateCheck.lastCheckKey) }
+        if result == .failed {
+            if manual { manualCheckFailed = true }
+            return
+        }
+        manualCheckFailed = false
+        updateState = result
+    }
+
     private var observers: [NSObjectProtocol] = []
 
     init() {
+        updateChecksEnabled = UserDefaults.standard.bool(forKey: UpdateCheck.enabledKey)
         hosts = UserDefaults.standard.stringArray(forKey: "enabledHosts") ?? Self.defaultHosts
         monitor.setHosts(hosts)
+        if updateChecksEnabled { startUpdateSchedule() }
         let names: [Notification.Name] = [
             NSApplication.didHideNotification, NSApplication.didUnhideNotification,
             NSWindow.didMiniaturizeNotification, NSWindow.didDeminiaturizeNotification,

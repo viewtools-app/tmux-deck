@@ -100,6 +100,9 @@ struct ContentView: View {
                          previews: selected.map { s in s.row.session.panes.reduce(into: [:]) { $0[$1.id] = monitor.previews[$1.id] } } ?? [:])
                 .navigationSplitViewColumnWidth(min: 380, ideal: 460)
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if let release = model.updateRelease { UpdateIndicator(release: release) }
+        }
         .searchable(text: $search, placement: .sidebar, prompt: "Search Sessions")
         .toolbar {
             ToolbarItemGroup { MainToolbarButtons() }

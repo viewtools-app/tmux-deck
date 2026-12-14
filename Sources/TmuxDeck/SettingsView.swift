@@ -156,6 +156,7 @@ struct WorkspaceSettings: View {
 }
 
 struct GeneralSettings: View {
+    @EnvironmentObject var model: AppModel
     @AppStorage(BusyThreshold.key) private var seconds = BusyThreshold.defaultSeconds
     static let presets: [TimeInterval] = [10, 30, 60, 120, 300, 600, 1800, 3600]
 
@@ -173,6 +174,21 @@ struct GeneralSettings: View {
             } footer: {
                 Text("A session counts as Busy when it printed output within this time.")
                     .foregroundStyle(.secondary)
+            }
+            Section {
+                Toggle("Check for Updates", isOn: $model.updateChecksEnabled)
+                HStack {
+                    Button("Check Now") { model.checkNow() }
+                        .disabled(!model.updateChecksEnabled)
+                    if let line = model.manualCheckFailed ? UpdateCheck.statusLine(.failed, current: AppModel.currentVersion)
+                        : UpdateCheck.statusLine(model.updateState, current: AppModel.currentVersion) {
+                        Text(line).font(.callout).foregroundStyle(.secondary)
+                    }
+                }
+            } footer: {
+                Text("Off by default. When on, Tmux Deck asks GitHub for the latest release at most once a day. It sends no identifiers and never downloads anything.")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .formStyle(.grouped)

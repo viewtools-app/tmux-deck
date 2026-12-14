@@ -11,7 +11,7 @@ pane preview, attach in a terminal, create/rename/kill, restore lost sessions, h
 tmux.conf editor. User description: `README.md`.
 
 What it is NOT: not a tmux replacement or terminal emulator; installs nothing on remote hosts (plain `tmux` over the
-user's own ssh); no password login; no telemetry or network calls of its own; no server component.
+user's own ssh); no password login; no telemetry; no network calls of its own except the opt-in update check (off by default, one anonymous GET to the GitHub Releases API, see `specs/006-update-check/`); no server component.
 
 ## Stack and entry points
 Swift 5.9 (tools 5.9), SwiftPM, macOS 14+, SwiftUI. No third-party dependencies. Entry: `Sources/TmuxDeck/TmuxDeckApp.swift`
@@ -28,6 +28,7 @@ Sources/DeckCore/           all logic, no SwiftUI; unit tested
   SSHRunner.swift           /usr/bin/ssh with BatchMode, ConnectTimeout, ControlMaster
   LocalHost.swift           "This Mac" runner and `HostRouter` (local vs ssh)
   ProcessRunner.swift       child process with timeout
+  UpdateCheck.swift         opt-in update check logic: `AppVersion`, `ReleaseInfo`, `UpdateCheck.availableUpdate`, `isCheckDue`, `UpdateState`, safe release URL
   HostMonitor.swift         one poll loop per host, backoff, previews, `clockOffsets` (host clock minus Mac clock per host, from the poll's `date +%s`)
   HostState.swift           classify a poll: online / noTmux / offline
   HostStatus.swift          `HostStatus.text` (one wording of a host's state for the sidebar), `RelativeTime`, `counted`
@@ -46,7 +47,7 @@ Sources/DeckCore/           all logic, no SwiftUI; unit tested
   ResolvedSelection.swift   `ResolvedSelection`: the one place a `Set<SidebarItem>` becomes host, online, live and saved rows plus `BulkAvailability` (ContentView, BulkDetailView, Session menu, list context menu)
   BulkActions.swift         `InFlight` (host + name pairs with a Kill running; a second trigger is skipped), `BulkAvailability` (which of Kill/Restore/Hide/Unhide/Forget are enabled, Delete = Kill), `BulkResult` (combined failure text), `BulkRun`, `BulkConfirm` (one confirm text with all names)
   TmuxOptionCatalog.swift, TmuxConf.swift, TmuxConfCommands.swift, LineDiff.swift, OptionRows.swift   config editor logic
-Sources/TmuxDeck/           SwiftUI views plus `AppModel.swift`, `ConfigEditorModel.swift`
+Sources/TmuxDeck/           SwiftUI views plus `AppModel.swift`, `ConfigEditorModel.swift` (the update check strip is `UpdateIndicator.swift`)
   SidebarView.swift         sidebar of views (single-select `SessionList.View`) and host rows
   SessionListView.swift, SessionRowView.swift   the list column: groups, rows (1 s `TimelineView`), Stale and Saved sections, hover actions
   DetailColumn.swift, DetailView.swift   detail switch, session header and labelled action bar, preview
@@ -74,7 +75,7 @@ docs/                       old design specs and plans, README images
 10. The measured tmux/ssh/Ghostty quirks (escaped control characters, `-t` target forms, 3.8 JSON layouts, zsh `=word` expansion, ControlPersist EOF hang) are listed in `CONTRIBUTING.md` Known traps; read them before changing the command layer.
 
 ## Data and state
-- UserDefaults (domain = the bundle id in `Info.plist`; debug builds use `TmuxDeck`): enabled hosts, workspaces, terminal choice, hidden sessions, text-substitution overrides (smart quotes etc. off). Local only, never synced. Losing it resets settings and un-hides sessions.
+- UserDefaults (domain = the bundle id in `Info.plist`; debug builds use `TmuxDeck`): enabled hosts, workspaces, terminal choice, hidden sessions, text-substitution overrides (smart quotes etc. off). Update check: `checkForUpdates` (off by default), `updateLastCheck`, `updateDismissedVersion`. Local only, never synced. Losing it resets settings and un-hides sessions.
 - `~/Library/Application Support/TmuxDeck/snapshots/<host>.json`: last known session structure per host (names, windows, layout, folders; no pane contents). Owned by `SnapshotStore`; unreadable file = empty, overwritten on next change. Losing it loses restore data only.
 - Remote state belongs to tmux on each host; the app only reads it and, on request, changes it. Secrets: none stored.
 
@@ -87,15 +88,15 @@ docs/                       old design specs and plans, README images
 `DeckCore` (library) <- `TmuxDeck` (executable) and `DeckCoreTests`. macOS 14 minimum (`Package.swift`, `Info.plist` `LSMinimumSystemVersion`). No extensions or App Group.
 
 ## App architecture
-SwiftUI with `ObservableObject` models: `AppModel` (hosts, actions) and `HostMonitor` injected as environment objects; the row selection is a `Set<SidebarItem>` held as `@State` in `ContentView` (one host at a time) and the sidebar's chosen `SessionList.View` is separate view state; three-column `NavigationSplitView` (sidebar, list, detail; minimum window 1000x560); `ContentView` keeps state, alerts, sheets and the watch, `DetailColumn` is the detail switch and `MainToolbarButtons` the toolbar. Swift concurrency for polling.
+SwiftUI with `ObservableObject` models: `AppModel` (hosts, actions, the opt-in update check state and schedule) and `HostMonitor` injected as environment objects; the row selection is a `Set<SidebarItem>` held as `@State` in `ContentView` (one host at a time) and the sidebar's chosen `SessionList.View` is separate view state; three-column `NavigationSplitView` (sidebar, list, detail; minimum window 1000x560); `ContentView` keeps state, alerts, sheets and the watch, `DetailColumn` is the detail switch and `MainToolbarButtons` the toolbar. Swift concurrency for polling.
 
 ## Entitlements and platform constraints
 Not sandboxed, no `.entitlements` file: it must run `/usr/bin/ssh` and `/bin/sh`. Permissions it asks for: Automation (control Ghostty, `NSAppleEventsUsageDescription`) and Touch ID (`LocalAuthentication`, hidden sessions).
 
 ## Infrastructure and deploy
 Profile: native-apple (no hybrid; the Homebrew `tmux-deck` command is only a launcher script that runs `open` on the app).
-Runs / artifact / distribution: on the user's Mac; artifact = signed `Tmux Deck.app` built from source by `scripts/bundle.sh` (either `build.sh` into `~/Applications`, or the Homebrew formula in the separate `<tap repo>`); no notarization, no App Store/TestFlight; the formula builds on the user's Mac (needs Xcode 15+). Data / backup: UserDefaults + snapshot JSON on the Mac; no backup needed (rebuildable except settings; Time Machine covers it if enabled, restore not tested). Exposure / auth / secrets: no ports; auth = the user's ssh keys/agent; Touch ID for hidden sessions; no secrets stored. Observability / environments / external services: no telemetry or crash reporting (macOS crash logs only); one environment (the installed app) plus debug builds with a separate defaults domain; no external services or cost (public GitHub is only the source/tap host). Failure impact: a broken release only affects the Mac it runs on; remote tmux is never modified without a user action.
-Deploy: (1) bump `CFBundleShortVersionString` in `Info.plist` and commit; (2) tag `v<x.y.z>` (the owner pushes); (3) take `shasum -a 256` of GitHub's tag tarball; (4) in `<tap repo>` set `url` and `sha256` in `Formula/tmux-deck.rb`; (5) check with `brew install --build-from-source <tap>/tmux-deck && brew test tmux-deck && brew audit --strict tmux-deck`. Local install: `./build.sh`.
+Runs / artifact / distribution: on the user's Mac; artifact = signed `Tmux Deck.app` built from source by `scripts/bundle.sh` (either `build.sh` into `~/Applications`, or the Homebrew formula in the separate `<tap repo>`); no notarization, no App Store/TestFlight; the formula builds on the user's Mac (needs Xcode 15+). Data / backup: UserDefaults + snapshot JSON on the Mac; no backup needed (rebuildable except settings; Time Machine covers it if enabled, restore not tested). Exposure / auth / secrets: no ports; auth = the user's ssh keys/agent; Touch ID for hidden sessions; no secrets stored. Observability / environments / external services: no telemetry or crash reporting (macOS crash logs only); one environment (the installed app) plus debug builds with a separate defaults domain; no external services or cost except the opt-in update check (one anonymous GET to the GitHub Releases API) (public GitHub is only the source/tap host). Failure impact: a broken release only affects the Mac it runs on; remote tmux is never modified without a user action.
+Deploy: (1) bump `CFBundleShortVersionString` in `Info.plist` and commit; (2) tag `v<x.y.z>` (the owner pushes); (2b) publish a GitHub Release for that tag (the update check reads `releases/latest`, which ignores bare tags); (3) take `shasum -a 256` of GitHub's tag tarball; (4) in `<tap repo>` set `url` and `sha256` in `Formula/tmux-deck.rb`; (5) check with `brew install --build-from-source <tap>/tmux-deck && brew test tmux-deck && brew audit --strict tmux-deck`. Local install: `./build.sh`.
 Rollback: re-point the formula `url`/`sha256` at the previous tag; locally, `git checkout <tag> && ./build.sh`. Version check: `CFBundleShortVersionString` in the app's `Info.plist`; `brew list --versions tmux-deck`.
 Public repo: `viewtools-app/tmux-deck`; its history starts from a squashed initial public release. Tracked files are public: keep real host names, IPs and personal values in the untracked `private/`.
 State of the first release: v1.0.0 is tagged and published through the formula in the `viewtools-app/tap` tap repo.

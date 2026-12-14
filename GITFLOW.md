@@ -32,7 +32,8 @@ bora, chinook, foehn, harmattan, khamsin, levante, meltemi, mistral, pampero, si
 
 | Release | Release main created | Status | Features |
 |---|---|---|---|
-| bora | 2026-11-13 (from `main` `fa1e00d`) | preparing; version stays 1.0.0, first public release; tag and formula later (owner) | everything on `main` at `fa1e00d` (session restore, multi-select 002, open in editor, audit fixes) |
+| bora | 2026-11-13 (from `main` `fa1e00d`) | released as v1.0.0 on 2026-12-14 (public repo, tag, GitHub Release, tap formula) | everything on `main` at `fa1e00d` (session restore, multi-select 002, open in editor, audit fixes) |
+| chinook | 2026-12-14 (from `main` `7e656c6`) | preparing; version 1.1.0; tag, GitHub Release and formula update by the owner | 006 update check (opt-in) |
 
 ## Release tags (no deploy branches)
 - Existing rule (`CONTRIBUTING.md` Releasing, kept): a release is a tag `v<x.y.z>` on the commit that bumps
